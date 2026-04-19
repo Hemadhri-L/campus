@@ -365,7 +365,13 @@ const App = {
     document.querySelectorAll('.nav-item[data-section]').forEach(btn => {
       btn.addEventListener('click', () => {
         this.navigate(btn.dataset.section);
-        document.getElementById('sidebar').classList.remove('mobile-open');
+        // Close sidebar drawer on mobile
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        sidebar.classList.remove('active');
+        if (window.innerWidth <= 768) sidebar.style.transform = '';
+        if (overlay) overlay.classList.remove('active');
+        document.body.classList.remove('sidebar-open');
       });
     });
 
@@ -377,13 +383,47 @@ const App = {
       document.getElementById('sidebar').classList.toggle('collapsed');
     });
 
-    // ── Mobile menu ──────────────────────────────────────────
+    // ── Mobile menu (slide-in drawer with overlay) ────────────
+    // Inject overlay element if not present
+    if (!document.getElementById('sidebar-overlay')) {
+      const overlay = document.createElement('div');
+      overlay.id = 'sidebar-overlay';
+      overlay.className = 'sidebar-overlay';
+      document.body.appendChild(overlay);
+      overlay.addEventListener('click', () => {
+        const sidebar = document.getElementById('sidebar');
+        sidebar.classList.remove('active');
+        if (window.innerWidth <= 768) sidebar.style.transform = '';
+        overlay.classList.remove('active');
+        document.body.classList.remove('sidebar-open');
+      });
+    }
+
     const mobileBtn = document.getElementById('mobile-menu-btn');
     const newMobileBtn = mobileBtn.cloneNode(true);
     mobileBtn.replaceWith(newMobileBtn);
     document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-      document.getElementById('sidebar').classList.toggle('mobile-open');
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      sidebar.classList.toggle('active');
+      if (window.innerWidth <= 768 && !sidebar.classList.contains('active')) {
+        sidebar.style.transform = '';
+      }
+      if (overlay) overlay.classList.toggle('active');
+      document.body.classList.toggle('sidebar-open');
     });
+
+    const closeBtn = document.getElementById('sidebar-close-btn');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        const sidebar = document.getElementById('sidebar');
+        sidebar.classList.remove('active');
+        if (window.innerWidth <= 768) sidebar.style.transform = '';
+        const overlay = document.getElementById('sidebar-overlay');
+        if (overlay) overlay.classList.remove('active');
+        document.body.classList.remove('sidebar-open');
+      });
+    }
 
     // ── Sign out ─────────────────────────────────────────────
     const signoutBtn = document.getElementById('btn-signout');
@@ -429,10 +469,12 @@ const App = {
 
     // ── GSAP entrance ────────────────────────────────────────
     if (window.gsap) {
-      gsap.fromTo('#sidebar',
-        { x: -260 },
-        { x: 0, duration: 0.5, ease: 'power3.out' }
-      );
+      if (window.innerWidth > 768) {
+        gsap.fromTo('#sidebar',
+          { x: -260 },
+          { x: 0, duration: 0.5, ease: 'power3.out' }
+        );
+      }
       gsap.fromTo('.header',
         { y: -64, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.4, delay: 0.2, ease: 'power2.out' }
@@ -546,16 +588,34 @@ const App = {
     // ── Render page ──────────────────────────────────────────
     const pageGetter = PAGES[section];
     if (pageGetter) {
-      const page = pageGetter();
-      if (page && typeof page.render === 'function') {
-        page.render();
-      } else {
-        console.error(`[App] Page "${section}" has no render() method`);
-        if (content) content.innerHTML = '<div class="empty-state"><p>Page failed to load</p></div>';
+      try {
+        const page = pageGetter();
+        if (page && typeof page.render === 'function') {
+          page.render();
+        } else {
+          console.error(`[App] Page "${section}" has no render() method`);
+          if (content) content.innerHTML = '<div class="empty-state"><p>Page failed to load</p></div>';
+        }
+      } catch (err) {
+        console.error(`[App] Error rendering page "${section}":`, err);
+        if (content) content.innerHTML = `<div class="empty-state"><p>Failed to render page: ${err.message}</p></div>`;
       }
     } else {
       console.warn(`[App] Unknown section: "${section}"`);
       if (content) content.innerHTML = '<div class="empty-state"><p>Page not found</p></div>';
+    }
+
+    // ── Auto-close Mobile Sidebar ────────────────────────────
+    if (window.innerWidth <= 768) {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      if (sidebar && sidebar.classList.contains('active')) {
+        sidebar.classList.remove('active');
+      }
+      if (overlay && overlay.classList.contains('active')) {
+        overlay.classList.remove('active');
+      }
+      document.body.classList.remove('sidebar-open');
     }
   },
 

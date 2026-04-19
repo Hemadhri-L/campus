@@ -2,8 +2,9 @@
 // API Client — Fetch wrapper with JWT auth
 // Single source of truth for token key: 'campus_token'
 // ============================================================
-const IS_LOCALHOST = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-const API_BASE = IS_LOCALHOST ? 'http://localhost:10000' : 'https://campus-jmoh.onrender.com';
+const API_BASE = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1" 
+  ? "" 
+  : "https://campus-jmoh.onrender.com";
 
 const API = {
   baseUrl: `${API_BASE}/api`,

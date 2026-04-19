@@ -206,9 +206,16 @@
           <div class="sidebar-logo-title">Smart Campus</div>
           <div class="sidebar-logo-version">OS v2.0</div>
         </div>
-        <button class="sidebar-toggle" id="sidebar-toggle">
+        <button class="sidebar-toggle hidden sm:flex" id="sidebar-toggle">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <!-- Mobile Close Button -->
+        <button class="mobile-close-btn flex sm:hidden items-center justify-center w-8 h-8 rounded-lg hover:bg-gray-100 text-gray-500" id="sidebar-close-btn" aria-label="Close menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
       </div>
@@ -402,7 +409,7 @@
   <script src="/js/pages/profile.js?v=2.0.0"></script>
   <script src="/js/pages/admin.js?v=2.0.0"></script>
   <script src="/js/pages/notifications.js?v=2.0.0"></script>
-  <script src="/js/app.js?v=2.0.0"></script>
+  <script src="/js/app.js?v=2.0.1"></script>
 
   <!--
     Remove the visibility guard AFTER all scripts load.

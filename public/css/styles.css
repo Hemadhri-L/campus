@@ -1097,19 +1097,330 @@ select.input { cursor: pointer; }
 @keyframes slideInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
 
 /* ============================================================
-   RESPONSIVE OVERRIDES
+   RESPONSIVE OVERRIDES — Tablet (1024px)
+   ============================================================ */
+@media (max-width: 1024px) {
+  .page-content { padding: 24px 20px; }
+  .header { padding: 0 20px; height: 68px; }
+  .header-title h1 { font-size: 22px; }
+  .header-search { max-width: 280px; }
+}
+
+/* ============================================================
+   RESPONSIVE OVERRIDES — Mobile (768px)
    ============================================================ */
 @media (max-width: 768px) {
-  .sidebar { transform: translateX(-100%); }
-  .sidebar.active { transform: translateX(0); }
-  .main-content { margin-left: 0 !important; }
-  .mobile-menu-btn { display: flex; }
-  .header { padding: 0 16px; }
-  .page-content { padding: 16px; }
-  .chat-layout { grid-template-columns: 1fr; }
-  .chat-users { display: block; border-right: none; height: 100%; }
-  .chat-layout.chat-active .chat-users { display: none; }
-  .chat-main { display: none; }
-  .chat-layout.chat-active .chat-main { display: flex; }
+  /* ── Sidebar → Slide-in Drawer ─────────────────────────── */
+  .sidebar,
+  .sidebar.collapsed {
+    transform: translateX(-100%);
+    width: 280px;
+    box-shadow: none;
+    z-index: 1000;
+  }
+  .sidebar.collapsed .sidebar-logo-text,
+  .sidebar.collapsed .sidebar-profile,
+  .sidebar.collapsed .nav-item span {
+    display: flex;
+  }
+  .sidebar.collapsed .nav-item {
+    justify-content: flex-start;
+    padding: 12px 14px;
+  }
+  .sidebar.collapsed .sidebar-logo {
+    gap: 12px;
+    padding: 24px 20px;
+    justify-content: flex-start;
+  }
+  .sidebar.active {
+    transform: translateX(0);
+    box-shadow: 8px 0 30px rgba(0, 0, 0, 0.15);
+  }
+
+  /* ── Sidebar Overlay ───────────────────────────────────── */
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+  }
+
+  /* ── Main content fills full width ─────────────────────── */
+  .main-content {
+    margin-left: 0 !important;
+  }
+
+  /* ── Hamburger menu visible ────────────────────────────── */
+  .mobile-menu-btn {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  /* ── Header adjustments ────────────────────────────────── */
+  .header {
+    padding: 0 16px;
+    height: 60px;
+    gap: 10px;
+  }
+  .header-title h1 {
+    font-size: 18px;
+  }
+  .header-title p {
+    font-size: 11px;
+  }
+  .header-search {
+    display: none;
+  }
+
+  /* ── Page content ──────────────────────────────────────── */
+  .page-content {
+    padding: 16px;
+    max-width: 100%;
+  }
+
+  /* ── Auth screen ───────────────────────────────────────── */
   .auth-title { font-size: 36px; }
+  .auth-card { padding: 28px 20px; }
+  .auth-container { max-width: 100%; }
+
+  /* ── Modal adjustments ─────────────────────────────────── */
+  .modal-overlay { padding: 12px; }
+  .modal-box {
+    max-width: 100%;
+    padding: 24px 20px;
+    border-radius: var(--radius-lg);
+    max-height: 85vh;
+  }
+
+  /* ── Toast adjustments ─────────────────────────────────── */
+  .toast-container {
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+  }
+  .toast {
+    min-width: auto;
+    max-width: 100%;
+    font-size: 12px;
+  }
+
+  /* ── Chat / Messages layout ────────────────────────────── */
+  .page-content:has(.chat-users) {
+    padding: 0 !important; /* Total removal of padding */
+  }
+  .page-content:has(.chat-users) > div {
+    /* Override h-[calc(100vh-130px)] and negative margins */
+    height: calc(100svh - 60px) !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+
+  .chat-users {
+    display: block;
+    height: auto !important;
+    max-height: none !important;
+    border-bottom: 1px solid var(--border) !important;
+    border-right: none !important;
+    background: #f9f9fa !important;
+  }
+  .chat-users > div:first-child {
+    padding: 8px 12px !important;
+  }
+  .chat-users > div:first-child h4 {
+    display: none !important; /* Hide "Conversations" to save space */
+  }
+  .chat-users input {
+    height: 32px;
+    font-size: 13px;
+  }
+  #chat-user-list {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 0 12px 8px 12px !important;
+    gap: 8px;
+    scrollbar-width: none;
+  }
+  #chat-user-list::-webkit-scrollbar {
+    display: none;
+  }
+  .chat-user-item {
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 60px !important;
+    min-width: 60px !important;
+    padding: 8px 2px !important;
+    border-radius: var(--radius-lg) !important;
+    border: 1px solid transparent !important;
+    text-align: center !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .chat-user-item.active {
+    background: white !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05) !important;
+  }
+  .chat-user-item .min-w-0 {
+    width: 100%;
+  }
+  .chat-user-item .text-sm {
+    font-size: 10px !important;
+    margin-top: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+  }
+  .chat-user-item .text-xs,
+  .chat-user-item .chat-delete-btn {
+    display: none !important;
+  }
+  .chat-user-item .w-10 { /* Shrink avatars */
+    width: 36px !important;
+    height: 36px !important;
+  }
+  
+  .chat-area {
+    flex: 1 1 0% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    border-radius: 0 !important;
+  }
+  .chat-area > div:first-child { /* Chat Header */
+    padding: 10px 12px !important;
+    background: white !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+  .chat-area > div:first-child .w-10 {
+    width: 32px !important;
+    height: 32px !important;
+  }
+  .chat-area > div:first-child .text-sm {
+    font-size: 13px !important;
+  }
+  #chat-messages {
+    padding: 12px !important;
+  }
+  .chat-message {
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+  }
+  #chat-form {
+    padding: 8px 12px !important; 
+    background: white !important;
+  }
+  #chat-form input, #chat-form button {
+    padding: 8px !important;
+  }
+  
+  /* ── Notifications & Avatar ────────────────────────────── */
+  .header-notif,
+  .header-avatar {
+    width: 38px;
+    height: 38px;
+  }
 }
+
+/* ============================================================
+   RESPONSIVE OVERRIDES — Small Mobile (480px)
+   ============================================================ */
+@media (max-width: 480px) {
+  /* ── Auth screen ───────────────────────────────────────── */
+  .auth-title { font-size: 28px; }
+  .auth-subtitle { font-size: 13px; }
+  .auth-card { padding: 24px 16px; }
+  .auth-tabs { margin-bottom: 24px; }
+  .auth-tab { font-size: 12px; padding: 8px 0; }
+  .auth-submit { padding: 12px; font-size: 14px; }
+
+  /* ── Page content spacing ──────────────────────────────── */
+  .page-content { padding: 12px; }
+  .header { padding: 0 12px; height: 56px; gap: 8px; }
+  .header-title h1 { font-size: 16px; }
+
+  /* ── Sidebar narrower on tiny screens ──────────────────── */
+  .sidebar { width: 260px; }
+  .sidebar-logo { padding: 16px; min-height: 64px; }
+  .sidebar-logo-title { font-size: 20px; }
+  .sidebar-profile { margin: 12px; padding: 10px 12px; }
+
+  /* ── Modal fully fills screen ──────────────────────────── */
+  .modal-overlay { padding: 8px; }
+  .modal-box {
+    padding: 20px 16px;
+    border-radius: var(--radius-md);
+  }
+  .modal-header h3 { font-size: 16px; }
+
+  /* ── Buttons: bigger tap targets ───────────────────────── */
+  .btn { min-height: 44px; padding: 12px 18px; font-size: 14px; }
+  .btn-sm { min-height: 36px; padding: 8px 14px; }
+  .btn-lg { min-height: 48px; padding: 14px 24px; }
+
+  /* ── Forms: full width, better touch ───────────────────── */
+  .input { padding: 14px 16px; font-size: 16px; /* prevents iOS zoom */ }
+  .label { font-size: 12px; }
+  .form-group { margin-bottom: 16px; }
+  .input-icon-wrap .input { padding-left: 38px; }
+
+  /* ── Toasts full width ─────────────────────────────────── */
+  .toast-container {
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+  }
+  .toast {
+    padding: 12px 16px;
+    font-size: 12px;
+    min-width: auto;
+  }
+}
+
+/* ============================================================
+   UNIVERSAL MOBILE HELPERS
+   ============================================================ */
+
+/* ── Tables always scrollable on overflow ─────────────────── */
+.overflow-x-auto,
+[style*="overflow-x"] {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Sidebar overlay element (injected by JS) ────────────── */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.sidebar-overlay.active {
+  display: block;
+  opacity: 1;
+}
+
+/* ── Prevent body scroll when sidebar is open on mobile ──── */
+body.sidebar-open {
+  overflow: hidden;
+}
+
+/* ── Smooth sidebar slide animation ──────────────────────── */
+.sidebar {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              width var(--transition),
+              box-shadow 0.3s ease;
+}
+

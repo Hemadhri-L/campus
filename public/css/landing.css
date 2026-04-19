@@ -701,39 +701,246 @@ h3 {
 
 @media (max-width: 760px) {
   :root {
-    --section-pad: 84px;
+    --section-pad: 64px;
   }
 
+  /* ── Nav: hide links, compact header ───────────────── */
   .site-nav {
     display: none;
   }
 
   .nav-shell {
-    padding: 12px 14px;
+    padding: 10px 14px;
+    gap: 12px;
+  }
+
+  .brand-mark {
+    font-size: 13px;
+  }
+
+  .nav-signin {
+    min-width: 90px;
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+
+  /* ── Typography ────────────────────────────────────── */
+  h1 {
+    font-size: clamp(32px, 8vw, 54px);
+    line-height: 1.1;
+  }
+
+  h2 {
+    font-size: clamp(26px, 6vw, 40px);
+    line-height: 1.12;
+  }
+
+  h3 {
+    font-size: 20px;
+  }
+
+  .body-lg,
+  .body-md {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    margin-bottom: 14px;
+  }
+
+  /* ── Hero ───────────────────────────────────────────── */
+  .hero-layout {
+    min-height: auto;
+    padding-top: 24px;
+    padding-bottom: 24px;
   }
 
   .hero-metrics,
   .feature-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .hero-metrics {
+    margin-top: 28px;
+  }
+
+  .metric-card {
+    padding: 18px;
+  }
+
+  .metric-card strong {
+    font-size: 16px;
+  }
+
+  .metric-card p {
+    font-size: 13px;
+  }
+
+  /* ── Hero visual / 3D stage ────────────────────────── */
+  .hero-stage,
+  .model-stage {
+    min-height: 320px;
+  }
+
+  .spotlight-stage {
+    min-height: 50vh;
+  }
+
+  .stage-label {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 10px 12px;
+  }
+
+  .stage-label span {
+    font-size: 10px;
+  }
+
+  .stage-label strong {
+    font-size: 13px;
+  }
+
+  /* ── Buttons ───────────────────────────────────────── */
+  .hero-actions {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .btn {
+    min-height: 48px;
+    padding: 0 20px;
+    font-size: 14px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ── Feature cards ─────────────────────────────────── */
+  .feature-card {
+    padding: 22px;
+  }
+
+  .feature-card p {
+    font-size: 14px;
+  }
+
+  .feature-index {
+    margin-bottom: 16px;
+    font-size: 11px;
+  }
+
+  /* ── Preview cards ─────────────────────────────────── */
+  .preview-card {
+    padding: 18px;
+  }
+
+  .preview-panel {
+    padding: 14px;
+  }
+
+  .chat-bubble {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  /* ── Market items ──────────────────────────────────── */
+  .market-item {
+    grid-template-columns: 44px 1fr;
+    gap: 10px;
+  }
+
+  .market-thumb {
+    width: 44px;
+    height: 44px;
+  }
+
+  .market-item strong {
+    font-size: 14px;
+  }
+
+  .market-item p {
+    font-size: 13px;
+  }
+
+  /* ── CTA section ───────────────────────────────────── */
+  .cta-wrap .btn {
+    margin-top: 20px;
+  }
+
+  /* ── Shell padding ─────────────────────────────────── */
+  .shell {
+    width: calc(100% - 32px);
+  }
+
+  .shell-narrow {
+    width: calc(100% - 32px);
+  }
+
+  /* ── Film noise off on mobile for perf ─────────────── */
+  .film-noise {
+    display: none;
+  }
+}
+
+/* ── Extra small devices (≤400px) ────────────────────── */
+@media (max-width: 400px) {
+  :root {
+    --section-pad: 48px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  .shell,
+  .shell-narrow {
+    width: calc(100% - 24px);
+  }
+
+  .nav-shell {
+    padding: 8px 10px;
+  }
+
+  .brand-mark {
+    font-size: 12px;
+  }
+
+  .nav-signin {
+    min-width: 80px;
+    min-height: 36px;
+    font-size: 12px;
   }
 
   .hero-stage,
   .model-stage {
-    min-height: 420px;
+    min-height: 260px;
   }
 
-  .spotlight-stage {
-    min-height: 64vh;
+  .btn {
+    min-height: 44px;
+    font-size: 13px;
   }
 
-  .stage-label {
-    left: 14px;
-    right: 14px;
-    bottom: 14px;
+  .metric-card {
+    padding: 14px;
   }
 
-  .film-noise {
-    display: none;
+  .feature-card {
+    padding: 16px;
+  }
+
+  .preview-card {
+    padding: 14px;
   }
 }
 

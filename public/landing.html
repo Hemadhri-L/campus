@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Campus OS</title>
+    <meta
+      name="description"
+      content="A cinematic landing page for Smart Campus OS with smooth 3D scenes, premium motion, and a unified campus product story."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/landing.css" />
+  </head>
+  <body class="is-loading">
+    <!-- Premium preloader -->
+    <div id="preloader" class="preloader">
+      <div class="preloader-content">
+        <span class="brand-mark">Smart Campus OS</span>
+        <div class="spinner"></div>
+      </div>
+    </div>
+    
+    <div class="film-noise"></div>
+
+    <div class="page-bg"></div>
+    <!-- Fixed background canvas host -->
+    <div id="landing-canvas-host" style="position: fixed; inset: 0; z-index: 0; pointer-events: none;"></div>
+
+    <div class="page-shell">
+      <header class="site-header" id="site-header">
+        <div class="shell nav-shell">
+          <a class="brand-mark" href="#hero">Smart Campus OS</a>
+          <nav class="site-nav" aria-label="Primary navigation">
+            <a href="#hero">Overview</a>
+            <a href="#spotlight">Scenes</a>
+            <a href="#features">Modules</a>
+            <a href="#cta">Launch</a>
+          </nav>
+          <a class="nav-signin" id="nav-auth" href="/app">Sign In</a>
+        </div>
+      </header>
+
+      <main id="smooth-content">
+        <section class="scene scene-hero" id="hero">
+          <div class="scene-background hero-background"></div>
+          <div class="shell hero-layout">
+            <div class="hero-copy reveal">
+              <p class="eyebrow">Unified campus intelligence</p>
+              <h1>One operating system for attendance, chat, marketplace, and campus control.</h1>
+              <p class="body-lg">
+                Smart Campus OS turns everyday campus workflows into one premium operating layer with
+                cinematic clarity, controlled motion, and software that feels fast before you even sign in.
+              </p>
+              <div class="hero-actions">
+                <a class="btn btn-dark" href="/app">Launch Dashboard</a>
+                <a class="btn btn-light" href="#spotlight">Watch The Story</a>
+              </div>
+              <div class="hero-metrics">
+                <article class="metric-card">
+                  <span class="metric-label">Signal</span>
+                  <strong>Realtime campus operations</strong>
+                  <p>Attendance, approvals, student updates, and messaging in one live system.</p>
+                </article>
+                <article class="metric-card">
+                  <span class="metric-label">Focus</span>
+                  <strong>Designed for faster decisions</strong>
+                  <p>A clean interface that cuts noise for admins, faculty, and students.</p>
+                </article>
+              </div>
+            </div>
+
+            <!-- Empty visual container to hold space for the flex layout -->
+            <div class="hero-visual reveal">
+              <div class="hero-stage">
+                <div class="stage-label">
+                  <span>Primary model</span>
+                  <strong>Campus AI core</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="scene scene-transition" id="transition">
+          <div class="shell shell-narrow transition-copy reveal">
+            <p class="eyebrow">Breathing space</p>
+            <h2>Every scene strips away clutter so the product story stays sharp.</h2>
+            <p class="body-md">
+              The platform moves from reveal to reveal with restrained motion, visual hierarchy, and enough
+              negative space to let each system feel intentional.
+            </p>
+          </div>
+        </section>
+
+        <section class="scene scene-spotlight" id="spotlight">
+          <div class="scene-background spotlight-background"></div>
+          <div class="shell spotlight-shell">
+            <div class="section-heading section-heading-center reveal">
+              <p class="eyebrow">Cinematic model section</p>
+              <h2>The system steps into view like a product reveal, not a placeholder animation.</h2>
+              <p class="body-md">
+                A second 3D scene arrives with rotation, scale, and parallax to anchor the middle of the page
+                without turning into a heavy experience.
+              </p>
+            </div>
+            <!-- Empty stage for visual spacing only -->
+            <div class="spotlight-stage">
+            </div>
+          </div>
+        </section>
+
+        <section class="scene scene-features" id="features">
+          <div class="shell">
+            <div class="section-heading reveal">
+              <p class="eyebrow">Core modules</p>
+              <h2>Four focused systems that run the daily rhythm of campus life.</h2>
+            </div>
+            <div class="feature-grid">
+              <article class="feature-card reveal">
+                <span class="feature-index">01</span>
+                <h3>AI Concierge</h3>
+                <p>Route questions, surface answers, and accelerate requests across the institution.</p>
+              </article>
+              <article class="feature-card reveal">
+                <span class="feature-index">02</span>
+                <h3>Attendance Intelligence</h3>
+                <p>Track presence with cleaner status signals, reduced admin overhead, and better visibility.</p>
+              </article>
+              <article class="feature-card reveal">
+                <span class="feature-index">03</span>
+                <h3>Trusted Marketplace</h3>
+                <p>Keep peer-to-peer exchange inside a secure, campus-native product layer.</p>
+              </article>
+              <article class="feature-card reveal">
+                <span class="feature-index">04</span>
+                <h3>Unified Messaging</h3>
+                <p>Connect students, faculty, and administration through one calm communication surface.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="scene scene-preview" id="preview">
+          <div class="shell">
+            <div class="section-heading reveal">
+              <p class="eyebrow">Interactive preview</p>
+              <h2>Three interface moments that explain the product in seconds.</h2>
+            </div>
+            <div class="preview-grid">
+              <article class="preview-card preview-float reveal">
+                <div class="preview-head">
+                  <span>Chat UI</span>
+                  <small>Live assistance</small>
+                </div>
+                <div class="preview-panel">
+                  <div class="chat-bubble bubble-muted">Dean Office: Festival passes cleared for review.</div>
+                  <div class="chat-bubble bubble-strong">AI Concierge: Drafting a notification for 428 students.</div>
+                  <div class="chat-bubble bubble-muted">Admin: Send it with class-level filters.</div>
+                </div>
+              </article>
+
+              <article class="preview-card preview-float reveal">
+                <div class="preview-head">
+                  <span>Marketplace</span>
+                  <small>Verified exchange</small>
+                </div>
+                <div class="preview-panel">
+                  <div class="market-item">
+                    <span class="market-thumb market-thumb-blue"></span>
+                    <div>
+                      <strong>Engineering calculator</strong>
+                      <p>Verified seller, hostel pickup in 5 minutes.</p>
+                    </div>
+                  </div>
+                  <div class="market-item">
+                    <span class="market-thumb market-thumb-dark"></span>
+                    <div>
+                      <strong>Design drafting kit</strong>
+                      <p>Listed near the architecture studio.</p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="preview-card preview-float reveal">
+                <div class="preview-head">
+                  <span>Attendance</span>
+                  <small>Daily rhythm</small>
+                </div>
+                <div class="preview-panel">
+                  <div class="attendance-item">
+                    <span>AI Systems</span>
+                    <em>Present</em>
+                  </div>
+                  <div class="attendance-item">
+                    <span>Data Structures</span>
+                    <em>Present</em>
+                  </div>
+                  <div class="attendance-item">
+                    <span>Embedded Lab</span>
+                    <em class="status-warn">Late</em>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="scene scene-cta" id="cta">
+          <div class="scene-background cta-background"></div>
+          <div class="shell shell-narrow cta-wrap reveal">
+            <p class="eyebrow">Final scene</p>
+            <h2>Bring a faster, clearer operating system to your campus.</h2>
+            <p class="body-md">
+              Smart Campus OS is built to feel modern, polished, and operationally useful from the very first interaction.
+            </p>
+            <a class="btn btn-dark btn-glow cta-btn" id="final-cta-btn" href="/app">Sign In To Smart Campus OS</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/meshoptimizer@0.18/meshopt_decoder.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script type="module" src="/js/landing-page.js"></script>
+  </body>
+</html>

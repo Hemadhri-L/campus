@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <style>body { margin: 0; }</style>
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.2.0",
+        "react/jsx-runtime": "https://esm.sh/react@18.2.0/jsx-runtime",
+        "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+        "@react-three/fiber": "https://esm.sh/@react-three/fiber@8.13.3?deps=react@18.2.0,react-dom@18.2.0,three@0.150.1",
+        "@react-three/drei": "https://esm.sh/@react-three/drei@9.80.3?deps=react@18.2.0,react-dom@18.2.0,@react-three/fiber@8.13.3,three@0.150.1",
+        "three": "https://esm.sh/three@0.150.1"
+      }
+    }
+  </script>
+  <!-- specific babel version with data-type="module" support -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel" data-type="module">
+    import React from 'react';
+    import { createRoot } from 'react-dom/client';
+    import { Canvas } from '@react-three/fiber';
+
+    function App() {
+      return (
+        <Canvas>
+          <ambientLight />
+          <mesh>
+            <boxGeometry />
+            <meshStandardMaterial color="hotpink" />
+          </mesh>
+        </Canvas>
+      );
+    }
+    const root = createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
